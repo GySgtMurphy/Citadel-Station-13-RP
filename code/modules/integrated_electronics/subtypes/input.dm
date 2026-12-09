@@ -905,9 +905,10 @@
 	outputs = list(
 		"address received"			= IC_PINTYPE_STRING,
 		"data received"				= IC_PINTYPE_STRING,
-		"secondary text received"	= IC_PINTYPE_STRING
+		"secondary text received"	= IC_PINTYPE_STRING,
+		"self address"				= IC_PINTYPE_STRING
 		)
-	activators = list("send data" = IC_PINTYPE_PULSE_IN, "on data received" = IC_PINTYPE_PULSE_OUT)
+	activators = list("send data" = IC_PINTYPE_PULSE_IN, "on data received" = IC_PINTYPE_PULSE_OUT, "push address" = IC_PINTYPE_PULSE_IN, "on push" = IC_PINTYPE_PULSE_OUT)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	origin_tech = list(TECH_ENGINEERING = 2, TECH_DATA = 2, TECH_MAGNET = 2, TECH_BLUESPACE = 2)
 	power_draw_per_use = 50
@@ -917,7 +918,7 @@
 	. = ..()
 	exonet = new(src)
 	exonet.make_address("EPv2_circuit-\ref[src]")
-	desc += "<br>This circuit's EPv2 address is: [exonet.address]"
+	set_pin_data(IC_OUTPUT, 4, exonet.address)
 
 /obj/item/integrated_circuit/input/EPv2/Destroy()
 	if(exonet)
@@ -927,13 +928,18 @@
 	return ..()
 
 /obj/item/integrated_circuit/input/EPv2/do_work(ord)
-	if(ord == 1)
-		var/target_address = get_pin_data(IC_INPUT, 1)
-		var/message = get_pin_data(IC_INPUT, 2)
-		var/text = get_pin_data(IC_INPUT, 3)
+	switch(ord)
+		if(1)
+			var/target_address = get_pin_data(IC_INPUT, 1)
+			var/message = get_pin_data(IC_INPUT, 2)
+			var/text = get_pin_data(IC_INPUT, 3)
 
-		if(target_address && istext(target_address))
-			exonet.send_message(target_address, message, text)
+			if(target_address && istext(target_address))
+				exonet.send_message(target_address, message, text)
+		if(3)
+			set_pin_data(IC_OUTPUT, 4, exonet.address)
+			push_data()
+			activate_pin(4)
 
 /obj/item/integrated_circuit/input/receive_exonet_message(var/atom/origin_atom, var/origin_address, var/message, var/text)
 	set_pin_data(IC_OUTPUT, 1, origin_address)
@@ -1308,8 +1314,8 @@ GLOBAL_DATUM_INIT(circuit_translation_context, /datum/translation_context/simple
 		"cell charge" = IC_PINTYPE_NUMBER,
 		"max charge" = IC_PINTYPE_NUMBER,
 		"percentage" = IC_PINTYPE_NUMBER,
-		"refference to assembly" = IC_PINTYPE_REF,
-		"refference to cell" = IC_PINTYPE_REF
+		"reference to assembly" = IC_PINTYPE_REF,
+		"reference to cell" = IC_PINTYPE_REF
 		)
 	activators = list("read" = IC_PINTYPE_PULSE_IN, "on read" = IC_PINTYPE_PULSE_OUT)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -1317,7 +1323,7 @@ GLOBAL_DATUM_INIT(circuit_translation_context, /datum/translation_context/simple
 	power_draw_per_use = 1
 
 /obj/item/integrated_circuit/input/internalbm/do_work(ord)
-	var/obj/item/cell/battery = get_cell()
+	var/obj/item/cell/battery = assembly?.get_cell()
 	if(ord == 1)
 		set_pin_data(IC_OUTPUT, 1, null)
 		set_pin_data(IC_OUTPUT, 2, null)
@@ -1884,9 +1890,9 @@ GLOBAL_DATUM_INIT(circuit_translation_context, /datum/translation_context/simple
 		"target hit"       = IC_PINTYPE_REF
 	)
 	activators = list(
-		"shoot cords" = IC_PINTYPE_PULSE_IN,
+		"shoot coords" = IC_PINTYPE_PULSE_IN,
 		"shoot ref" = IC_PINTYPE_PULSE_IN,
-		"cords out" = IC_PINTYPE_PULSE_OUT,
+		"coords out" = IC_PINTYPE_PULSE_OUT,
 		"target hit" = IC_PINTYPE_PULSE_OUT,
 		"target missed" = IC_PINTYPE_PULSE_OUT
 		)
@@ -1910,6 +1916,7 @@ GLOBAL_DATUM_INIT(circuit_translation_context, /datum/translation_context/simple
 			hit_things = trace_projectile.scanned_atoms
 			if(hit_things.len)
 				set_pin_data(IC_OUTPUT, 1, WEAKREF(hit_things[1]))
+				push_data()
 				activate_pin(3)
 		if(2)
 			var/atom/target = get_pin_data(IC_INPUT, 3)
@@ -1919,11 +1926,8 @@ GLOBAL_DATUM_INIT(circuit_translation_context, /datum/translation_context/simple
 			trace_projectile.prepare_trace(target, TRUE)
 			trace_projectile.fire()
 			if(trace_projectile.could_hit_target)
+				push_data()
 				activate_pin(4)
 				return
+			push_data()
 			activate_pin(5)
-
-
-
-
-
