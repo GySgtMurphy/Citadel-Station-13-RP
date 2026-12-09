@@ -1005,7 +1005,7 @@
 
 /area/awaymission/snowfield/base
 	icon_state = "away"
-	ambience = list() // Todo: Add better ambience.
+	ambience = null // Todo: Add better ambience.
 
 /area/awaymission/zoo
 	icon_state = "green"

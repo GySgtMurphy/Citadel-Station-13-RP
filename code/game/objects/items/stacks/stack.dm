@@ -29,17 +29,14 @@
 /proc/__construct_legacy_stack_provider_material_map()
 	return list(
 		/obj/item/stack/rods = list(
-			/datum/prototype/material/steel::id = 0.5,
+			/datum/prototype/material/steel::id = SHEET_MATERIAL_AMOUNT / 2,
 		),
 		/obj/item/stack/tile/floor = list(
-			/datum/prototype/material/steel::id = 0.25,
+			/datum/prototype/material/steel::id = SHEET_MATERIAL_AMOUNT / 4,
 		),
 		/obj/item/stack/material/glass/reinforced = list(
-			/datum/prototype/material/glass::id = 1,
-			/datum/prototype/material/steel::id = 0.5,
-		),
-		/obj/item/stack/tile/wood = list(
-			/datum/prototype/material/wood_plank::id = 0.25,
+			/datum/prototype/material/glass::id = SHEET_MATERIAL_AMOUNT / 1,
+			/datum/prototype/material/steel::id = SHEET_MATERIAL_AMOUNT / 2,
 		),
 	)
 
@@ -234,7 +231,7 @@
 		return FALSE
 	if((strict_color_stacking || other.strict_color_stacking) && (color != other.color))
 		return FALSE
-	return can_merge_into_type(other.stack_type)
+	return can_merge_into_type(other.type)
 
 // todo: deprecated
 /obj/item/stack/proc/can_use(used)
@@ -558,7 +555,7 @@
 	if(legacy_remap)
 		. = INFINITY
 		for(var/mat_id in legacy_remap)
-			. = min(., (item_mount.material_get_amount(src, null, mat_id) / legacy_remap[mat_id] * SHEET_MATERIAL_AMOUNT))
+			. = min(., (item_mount.material_get_amount(src, null, mat_id) / legacy_remap[mat_id]))
 	else
 		. = item_mount.stack_get_amount(src, null, stack_type)
 
@@ -571,7 +568,7 @@
 	if(legacy_remap)
 		. = INFINITY
 		for(var/mat_id in legacy_remap)
-			. = min(., (item_mount.material_get_capacity(src, null, mat_id) / legacy_remap[mat_id] * SHEET_MATERIAL_AMOUNT))
+			. = min(., (item_mount.material_get_capacity(src, null, mat_id) / legacy_remap[mat_id]))
 	else
 		. = item_mount.stack_get_capacity(src, null, stack_type)
 
@@ -602,11 +599,11 @@
 	var/list/legacy_remap = legacy_stack_provider_material_map[type]
 	if(legacy_remap)
 		// we have to be atomic, so do an expensive check first
-		. = min(check_provider_remaining(), amount)
+		var/has_remaining = check_provider_remaining()
 		for(var/mat_id in legacy_remap)
-			item_mount.material_use_amount(src, null, mat_id, . * legacy_remap[mat_id] * SHEET_MATERIAL_AMOUNT)
+			item_mount.material_use_amount(src, null, mat_id, has_remaining * legacy_remap[mat_id] * SHEET_MATERIAL_AMOUNT)
 	else
-		. = item_mount.stack_use_amount(src, null, stack_type, amount)
+		. = item_mount.stack_use_amount(src, null, stack_type, amount * SHEET_MATERIAL_AMOUNT)
 
 //* Types *//
 

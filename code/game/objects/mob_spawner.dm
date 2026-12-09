@@ -162,8 +162,7 @@ It also makes it so a ghost wont know where all the goodies/mobs are.
 /obj/structure/mob_spawner/sandsifter
 	name = "Sand Sifter Colony"
 	desc = "A pile of rocks and other debris sand sifters often nest in."
-	icon = 'icons/obj/lavaland/lavaland_flora.dmi'
-	icon_state = "snails"
+	icon_state = "boulder1"
 	spawn_delay = 5 MINUTES
 	simultaneous_spawns = 8
 	mob_faction = MOB_IFF_FACTION_BIND_TO_MAP

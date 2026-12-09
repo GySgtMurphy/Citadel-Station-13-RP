@@ -169,7 +169,8 @@
  */
 /obj/item/proc/get_worn_mob() as /mob
 	RETURN_TYPE(/mob)
-	return inv_inside?.owner
+	return worn_inside?.get_worn_mob() || (worn_slot? loc : null)
+
 
 //* Stripping *//
 

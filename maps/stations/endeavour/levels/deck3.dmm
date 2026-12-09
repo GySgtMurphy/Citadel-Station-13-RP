@@ -6417,6 +6417,9 @@
 /obj/machinery/sheet_silo_loader{
 	dir = 1
 	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 8
 	},
@@ -12455,6 +12458,11 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/d3fwdhall/endeavour)
+"iUL" = (
+/obj/structure/lattice,
+/obj/structure/grille,
+/turf/simulated/floor/plating,
+/area/space)
 "iVL" = (
 /obj/machinery/recharge_station,
 /turf/simulated/floor/tiled/steel,
@@ -13632,6 +13640,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/hallway/d3aftportsecmaint/endeavour)
+"jON" = (
+/obj/structure/lattice,
+/obj/structure/grille,
+/turf/simulated/floor/airless/ceiling,
+/area/space)
 "jPn" = (
 /obj/structure/catwalk,
 /obj/machinery/light/small{
@@ -42763,7 +42776,7 @@ mDp
 mDp
 mDp
 mDp
-vjg
+iUL
 fDw
 xBj
 gDV
@@ -46837,7 +46850,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 nNX
 nOa
 fjp
@@ -47225,7 +47238,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 eBs
@@ -47419,7 +47432,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 wrG
@@ -47807,7 +47820,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 ofl
 pkW
@@ -48195,7 +48208,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 lKH
@@ -48389,7 +48402,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 ofl
 lKH
@@ -51105,7 +51118,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 mJv
@@ -51299,7 +51312,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 nNX
 noy
 edk
@@ -51493,7 +51506,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 xKi
@@ -51687,7 +51700,7 @@ mDp
 mDp
 mDp
 mDp
-kYu
+jON
 mDp
 noy
 tXt

@@ -90,9 +90,8 @@
 		if(issilicon(user) || isobserver(user))
 		else if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			var/obj/item/card/id/examiner_id = user.GetIdCard()
-			// only obscure gender if examiner is a different species or in a job that doesn't know it
-			if(H.species && !istype(species, H.species) && !(user.job in EXAMINE_MEDICAL_JOBS) && !(examiner_id?.assignment in EXAMINE_MEDICAL_ALT_JOBS))
+			// only obscure gender if examiner is a different species
+			if(H.species && !istype(species, H.species))
 				T = GLOB.gender_datums[PLURAL]
 				gender_obscured_by_species = TRUE
 		else

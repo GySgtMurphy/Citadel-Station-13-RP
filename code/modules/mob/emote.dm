@@ -26,13 +26,13 @@
 	run_custom_emote(act_desc, saycode_type = SAYCODE_TYPE_VISIBLE)
 
 /// Deprecated.
-/mob/proc/audible_emote(var/act_desc, play_talk_sound = TRUE)
-	run_custom_emote(act_desc, saycode_type = SAYCODE_TYPE_AUDIBLE, play_talksound = play_talk_sound)
+/mob/proc/audible_emote(var/act_desc)
+	run_custom_emote(act_desc, saycode_type = SAYCODE_TYPE_AUDIBLE)
 
 /// Deprecated
-/mob/proc/custom_emote(m_type, message, play_talk_sound = TRUE)
+/mob/proc/custom_emote(m_type, message)
 	switch(m_type)
 		if(2)
-			audible_emote(message, play_talk_sound)
+			audible_emote(message)
 		else
 			visible_emote(message)
