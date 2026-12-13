@@ -31,6 +31,52 @@
 /area/shuttle/trade_ship/cockpit
 	name = "\improper Beruang Trade Shuttle Cockpit"
 
+// Sub Rosa R&R Ship
+
+
+
+
+/datum/shuttle/autodock/overmap/rest
+	name = "Sub Rosa R&R Ship"
+	warmup_time = 0
+	shuttle_area = list(/area/shuttle/rest_ship/cockpit, /area/shuttle/rest_ship/general)
+	current_location = "rest_hangar"
+	docking_controller_tag = "tradeport_hangar_docker2"
+	fuel_consumption = 5
+	move_time = 10
+
+/obj/overmap/entity/visitable/ship/landable/rest
+	name = "Sub Rosa R&R Ship"
+	desc = "Under the rose, we drink."
+	color = "#752416" //dark red
+	fore_dir = WEST
+	vessel_mass = 4000
+	vessel_size = SHIP_SIZE_SMALL
+	shuttle = "Sub Rosa R&R Ship"
+
+/obj/machinery/computer/shuttle_control/explore/rest
+	name = "short jump console"
+	shuttle_tag = "Sub Rosa R&R Ship"
+
+/area/shuttle/rest_ship
+	requires_power = 1
+	icon_state = "shuttle2"
+	area_flags = AREA_RAD_SHIELDED
+
+/area/shuttle/rest_ship/general
+	name = "\improper Sub Rosa R&R Ship"
+
+/area/shuttle/rest_ship/cockpit
+	name = "\improper Sub Rosa R&R Ship Cockpit"
+
+
+
+
+
+
+
+
+
 //Udang Shuttle
 
 /datum/shuttle/autodock/overmap/trade/udang

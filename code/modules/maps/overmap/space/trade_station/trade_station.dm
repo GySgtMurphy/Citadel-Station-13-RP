@@ -37,6 +37,7 @@
 
 	initial_restricted_waypoints = list(
 		"Beruang Trade Ship" = list("tradeport_hangar"),
+		"Sub Rosa R&R Ship" = list("rest_hangar"),
 		"Udang Transport Shuttle" = list("tradeport_udang"),
 		"Scoophead trade Shuttle" = list("tradeport_scoophead"),
 		"Arrowhead Racing Shuttle" = list("tradeport_arrowhead"),
@@ -148,6 +149,14 @@
 	docking_controller = "tradeport_hangar_dock"
 	base_turf = /turf/simulated/floor/tiled/techfloor/grid
 	base_area = /area/tradeport/dock
+
+/obj/effect/shuttle_landmark/trade/rest
+	name = "Sub Rosa Hangar"
+	landmark_tag = "rest_hangar"
+	docking_controller = "tradeport_rest_hangar_dock"
+	base_turf = /turf/simulated/floor/tiled/techfloor/grid
+	base_area = /area/sector/nebula_tradeport/dock3
+
 
 /obj/effect/shuttle_landmark/triumph/trade/udang
 	name = "Udang Underconstruction Docking bay"

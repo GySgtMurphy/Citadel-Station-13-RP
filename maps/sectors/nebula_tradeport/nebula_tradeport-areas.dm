@@ -26,6 +26,11 @@
 	ambience = AMBIENCE_HANGAR
 	sound_env = LARGE_ENCLOSED
 
+/area/sector/nebula_tradeport/dock3
+	icon_state = "blue"
+	ambience = AMBIENCE_HANGAR
+	sound_env = LARGE_ENCLOSED
+
 /area/sector/nebula_tradeport/pads
 	icon_state = "purple"
 	ambience = AMBIENCE_HANGAR
