@@ -17,6 +17,7 @@
 		/datum/shuttle/autodock/overmap/trade/utilitymicro,
 		/datum/shuttle/autodock/overmap/trade/runabout,
 		/datum/shuttle/autodock/overmap/trade/salvager,
+		/datum/shuttle/autodock/overmap/rest
 	)
 
 /datum/map_level/sector/nebula_tradeport
